@@ -1,0 +1,44 @@
+<div *ngIf="message" class="error-msg">
+    {{ message }}
+</div>
+
+<!-- Success Modal -->
+<div class="modal-backdrop" *ngIf="showSuccessModal">
+    <div class="modal-content">
+        <div class="modal-icon">🎉</div>
+        <h3>Félicitations !</h3>
+        <p>Votre demande d'adoption a été enregistrée avec succès.</p>
+        <p class="sub-text">Vous recevrez un email de confirmation pour accueillir votre nouveau compagnon.</p>
+        <button (click)="closeModal()" class="btn-primary">Super !</button>
+    </div>
+</div>
+
+<h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">🐶 Nos Compagnons Disponibles 🐱</h2>
+
+<div class="product-grid">
+    <div *ngFor="let product of products" class="product-card">
+        <div class="card-image">
+            <img [src]="product.image" [alt]="product.libelle" onerror="this.src='https://loremflickr.com/500/400/pet'">
+        </div>
+
+        <div class="card-header">
+            <h3>{{ product.libelle }}</h3>
+        </div>
+
+        <div class="card-body">
+            <p class="description">{{ product.description }}</p>
+            <p class="price">{{ product.prix }} MAD</p>
+            <p class="stock" [ngClass]="{'out-of-stock': product.quantite === 0}">
+                {{ product.quantite > 0 ? 'Stock: ' + product.quantite : 'Rupture de stock' }}
+            </p>
+        </div>
+
+        <div class="actions">
+            <input type="number" [(ngModel)]="quantities[product.id]" min="1" [max]="product.quantite"
+                placeholder="Qté">
+            <button (click)="order(product)" [disabled]="product.quantite === 0" class="btn-primary">
+                {{ product.quantite > 0 ? 'Adopter 🐾' : 'Indisponible' }}
+            </button>
+        </div>
+    </div>
+</div>

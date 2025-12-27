@@ -1,0 +1,28 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h2>Welcome Back! 🐶</h2>
+      <p>Connectez-vous à votre espace membre</p>
+    </div>
+
+    <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="username">Utilisateur</label>
+        <input type="text" id="username" [(ngModel)]="loginRequest.username" name="username" required
+          placeholder="Votre pseudo">
+      </div>
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" [(ngModel)]="loginRequest.password" name="password" required
+          placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn-primary w-100">Se Connecter</button>
+    </form>
+
+    <div class="auth-footer">
+      <p>Pas encore membre ? <a routerLink="/register">Créer un compte</a></p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Rejoignez la Meute! 🐱</h2>
+            <p>Créez votre compte MISKAZIZ</p>
+        </div>
+
+        <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+        <form (ngSubmit)="onSubmit()">
+            <div class="form-row">
+                <div class="form-group half">
+                    <label for="nom">Nom</label>
+                    <input type="text" id="nom" [(ngModel)]="registerRequest.nom" name="nom" required placeholder="Doe">
+                </div>
+                <div class="form-group half">
+                    <label for="prenom">Prénom</label>
+                    <input type="text" id="prenom" [(ngModel)]="registerRequest.prenom" name="prenom" required
+                        placeholder="John">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" id="username" [(ngModel)]="registerRequest.username" name="username" required
+                    placeholder="johndoe123">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" [(ngModel)]="registerRequest.email" name="email" required
+                    placeholder="john@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" [(ngModel)]="registerRequest.password" name="password" required
+                    placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="btn-primary w-100">S'inscrire</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Déjà membre ? <a routerLink="/login">Connexion</a></p>
+        </div>
+    </div>
+</div>

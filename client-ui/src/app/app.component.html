@@ -1,0 +1,22 @@
+<header>
+    <div class="container">
+        <nav>
+            <a href="/" class="logo">🐾 MISKAZIZ</a>
+            <ul>
+                <li *ngIf="!authService.getToken()"><a routerLink="/login">Connexion</a></li>
+                <li *ngIf="!authService.getToken()"><a routerLink="/register">Inscription</a></li>
+                <li *ngIf="authService.getToken()"><a routerLink="/products">Nos Animaux</a></li>
+                <li *ngIf="authService.getToken()"><button (click)="logout()" class="btn-danger"
+                        style="padding: 5px 10px; font-size: 0.9rem;">Déconnexion</button></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <router-outlet></router-outlet>
+</main>
+
+<footer>
+    <p>&copy; 2025 MISKAZIZ PetShop - Tous droits réservés 🐶🐱</p>
+</footer>

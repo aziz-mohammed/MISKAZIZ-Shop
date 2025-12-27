@@ -1,0 +1,55 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: service-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        - id: service-produit
+          uri: lb://service-produit
+          predicates:
+            - Path=/api/produits/**
+        - id: service-catalogue
+          uri: lb://service-catalogue
+          predicates:
+            - Path=/api/catalogue/**
+        - id: service-commande
+          uri: lb://service-commande
+          predicates:
+            - Path=/api/commande/**
+        - id: service-notification
+          uri: lb://service-notification
+          predicates:
+            - Path=/api/notifications/**
+        - id: service-auth
+          uri: lb://service-auth
+          predicates:
+            - Path=/api/auth/**
+      discovery:
+        locator:
+          enabled: true
+    security:
+      oauth2:
+        resourceserver:
+          jwt:
+            # Secret for local validation
+            secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
